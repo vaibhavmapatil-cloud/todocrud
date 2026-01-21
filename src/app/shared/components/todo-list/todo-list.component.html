@@ -1,0 +1,21 @@
+<ng-container *ngIf="todoArr.length > 0; else noTodos">
+    <ul class="list-group">
+        <li *ngFor="let todo of todoArr; trackBy: trackById" class="list-group-item aligln-items-center d-flex justify-content-between">
+            <strong> {{todo.todoItem}}</strong>
+            <div>
+                <button (click)="OnEdit(todo)" mat-mini-fab color="primary" class="mr-3">
+
+                    <mat-icon>edit</mat-icon>
+                </button>
+                <button (click)="OnRemove(todo.todoId)" mat-mini-fab color="warn">
+                    <mat-icon>delete</mat-icon>
+                </button>
+            </div>
+        </li>
+    </ul>
+</ng-container>
+<ng-template #noTodos>
+    <p class="alert alert-danger">
+        No Todos !!!
+    </p>
+</ng-template>
